@@ -398,6 +398,20 @@ function animate() {
 animate();
 
 </script>
+<script>
+document.querySelectorAll('.message').forEach(element => {
+    const walker = document.createTreeWalker(
+        element,
+        NodeFilter.SHOW_TEXT
+    );
 
+    let node;
+
+    while (node = walker.nextNode()) {
+        node.nodeValue = node.nodeValue.replace(/\u00A0/g, ' ');
+    }
+});
+</script>
+    
 </body>
 </html>

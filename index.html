@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#15172e">
+
+<title>2027 Is Hereeee! ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at top, #454064 0%, transparent 55%),
+        linear-gradient(145deg, #10152c, #24213e 55%, #49334d);
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.star {
+    position: absolute;
+    color: #f9dfb0;
+    animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .15; transform: scale(.7); }
+    to { opacity: .9; transform: scale(1.2); }
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    padding: 65px 20px 35px;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+}
+
+.top-label {
+    color: #eacbdb;
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    animation: fadeUp 1s ease both;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 12vw, 88px);
+    line-height: 1.1;
+    color: #ffe5c1;
+    text-shadow: 0 0 35px rgba(255,207,160,.3);
+    animation: fadeUp 1.2s ease both;
+}
+
+.year {
+    color: #f3c9da;
+}
+
+.subtitle {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(17px, 4vw, 23px);
+    color: #f4dce9;
+    margin-top: 18px;
+    animation: fadeUp 1.5s ease both;
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 35px 0 25px;
+    color: #e9c69a;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    width: 55px;
+    height: 1px;
+    background: rgba(242,211,177,.5);
+}
+
+.card {
+    width: 100%;
+    max-width: 570px;
+    padding: 38px 30px;
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 25px;
+    background: rgba(255,255,255,.075);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 20px 60px rgba(0,0,0,.2);
+    animation: fadeUp 1.8s ease both;
+}
+
+.card-heart {
+    font-size: 29px;
+    margin-bottom: 16px;
+}
+
+h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    color: #f9d9e7;
+    margin-bottom: 25px;
+}
+
+.message {
+    font-size: 15px;
+    line-height: 2;
+    color: #f4edf2;
+    text-align: center;
+}
+
+.highlight {
+    display: block;
+    margin: 25px 0;
+    padding: 20px 12px;
+    border-top: 1px solid rgba(255,255,255,.15);
+    border-bottom: 1px solid rgba(255,255,255,.15);
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 21px;
+    color: #f5d4e4;
+}
+
+.closing {
+    margin-top: 28px;
+    color: #f7d9e6;
+    font-size: 15px;
+    line-height: 2;
+}
+
+.signature {
+    margin-top: 30px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: #f1cba0;
+}
+
+.bottom {
+    margin-top: 35px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #d8b9cc;
+}
+
+.floating {
+    position: fixed;
+    pointer-events: none;
+    animation: float 6s ease-in-out infinite;
+    color: #f4d7e4;
+    opacity: .5;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-25px); }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width: 480px) {
+    .container {
+        padding: 55px 17px 30px;
+    }
+
+    .card {
+        padding: 30px 21px;
+    }
+
+    h2 {
+        font-size: 26px;
+    }
+
+    .message {
+        font-size: 14px;
+        line-height: 1.95;
+    }
+
+    .highlight {
+        font-size: 19px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="stars" id="stars"></div>
+
+<div class="container">
+
+    <div class="top-label">
+        ✦ A little New Year surprise ✦
+    </div>
+
+    <h1>
+        2027<br>
+        <span class="year">IS HEREEEE!</span>
+    </h1>
+
+    <p class="subtitle">
+        A new year, a thousand new possibilities.
+    </p>
+
+    <div class="divider">✧</div>
+
+    <div class="card">
+
+        <div class="card-heart">🤍</div>
+
+        <h2>Happy New Year, Ayaan!</h2>
+
+        <div class="message">
+
+            I genuinely hope 2027 brings you everything
+            you've been working towards and everything
+            your heart has been quietly wishing for.
+
+            <span class="highlight">
+                May Allah put barakah in your time,
+                efforts, rizq and every little thing you do.
+            </span>
+
+            May this year open doors you didn't even
+            know existed, bring you closer to your goals
+            and give you countless reasons to be happy
+            and grateful.
+
+            <span class="highlight">
+                With hardship comes ease. ♡
+            </span>
+
+            Whatever is weighing on your heart today,
+            remember that it won't last forever.
+
+            I hope this year brings you the kind of
+            peace that stays, happiness that feels
+            effortless and ease in places where you
+            need it most.
+
+            <div class="closing">
+
+                May Allah protect you, guide you,
+                bless your endeavours and grant you
+                success in everything that's good for you.
+
+                <br><br>
+
+                Sending you lots of good vibes,
+                duas and blessings for 2027.
+
+                <br>
+
+                I hope it's a beautiful year for you. 🤍
+
+            </div>
+
+        </div>
+
+        <div class="signature">
+            Here's to a year full of khair & barakah ✨
+        </div>
+
+    </div>
+
+    <div class="bottom">
+        MADE WITH GOOD WISHES ♡
+    </div>
+
+</div>
+
+<script>
+
+// Create background stars
+
+const starContainer = document.getElementById("stars");
+
+for (let i = 0; i < 65; i++) {
+    const star = document.createElement("span");
+
+    star.className = "star";
+    star.innerHTML = "✦";
+
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.fontSize = (Math.random() * 10 + 5) + "px";
+    star.style.animationDelay = Math.random() * 4 + "s";
+
+    starContainer.appendChild(star);
+}
+
+// Floating sparkles
+
+for (let i = 0; i < 10; i++) {
+    const sparkle = document.createElement("div");
+
+    sparkle.className = "floating";
+    sparkle.innerHTML = "✧";
+
+    sparkle.style.left = Math.random() * 100 + "%";
+    sparkle.style.top = Math.random() * 100 + "%";
+    sparkle.style.fontSize = (Math.random() * 15 + 12) + "px";
+    sparkle.style.animationDelay = Math.random() * 5 + "s";
+
+    document.body.appendChild(sparkle);
+}
+
+// Confetti animation
+
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+const colors = [
+    "#f5c9dc",
+    "#f9dfb0",
+    "#ffffff",
+    "#c9b8e9",
+    "#e7a9c7"
+];
+
+let confetti = [];
+
+for (let i = 0; i < 170; i++) {
+    confetti.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        size: Math.random() * 7 + 3,
+        speed: Math.random() * 3 + 1.5,
+        rotation: Math.random() * 360,
+        spin: Math.random() * 5 - 2.5,
+        color: colors[Math.floor(Math.random() * colors.length)]
+    });
+}
+
+function animate() {
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    confetti.forEach(p => {
+
+        ctx.save();
+
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rotation * Math.PI / 180);
+
+        ctx.fillStyle = p.color;
+
+        ctx.fillRect(
+            -p.size / 2,
+            -p.size / 2,
+            p.size,
+            p.size * 1.5
+        );
+
+        ctx.restore();
+
+        p.y += p.speed;
+        p.x += Math.sin(p.y / 35) * 0.7;
+        p.rotation += p.spin;
+
+        if (p.y > canvas.height + 10) {
+            p.y = -10;
+            p.x = Math.random() * canvas.width;
+        }
+
+    });
+
+    requestAnimationFrame(animate);
+}
+
+animate();
+
+</script>
+
+</body>
+</html>

@@ -8,217 +8,152 @@
 <title>2027 Is Hereeee! ♡</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+html,body{
+min-height:100%;
+background:#15162f;
 }
 
-body {
-    min-height: 100vh;
-    background:
-        radial-gradient(ellipse at top, #454064 0%, transparent 55%),
-        linear-gradient(145deg, #10152c, #24213e 55%, #49334d);
-    color: #fff;
-    font-family: 'DM Sans', sans-serif;
-    overflow-x: hidden;
+body{
+min-height:100vh;
+color:#fff;
+font-family:Georgia,serif;
+overflow-x:hidden;
+background:radial-gradient(ellipse at top,#494064,transparent 60%),linear-gradient(145deg,#11152e,#28213f,#49334d);
 }
 
-canvas {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 10;
+#confetti{
+position:fixed;
+inset:0;
+width:100%;
+height:100%;
+pointer-events:none;
+z-index:10;
 }
 
-.stars {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    overflow: hidden;
+.stars{
+position:fixed;
+inset:0;
+pointer-events:none;
+z-index:0;
 }
 
-.star {
-    position: absolute;
-    color: #f9dfb0;
-    animation: twinkle 3s infinite alternate;
+.star{
+position:absolute;
+color:#f8dfb6;
+animation:twinkle 2s infinite alternate;
 }
 
-@keyframes twinkle {
-    from { opacity: .15; transform: scale(.7); }
-    to { opacity: .9; transform: scale(1.2); }
+@keyframes twinkle{
+from{opacity:.2}
+to{opacity:1}
 }
 
-.container {
-    position: relative;
-    z-index: 2;
-    min-height: 100vh;
-    padding: 65px 20px 35px;
-    display: flex;
-    align-items: center;
-    flex-direction: column;
-    text-align: center;
+.container{
+position:relative;
+z-index:2;
+width:100%;
+max-width:750px;
+margin:auto;
+padding:65px 22px 45px;
+text-align:center;
 }
 
-.top-label {
-    color: #eacbdb;
-    font-size: 11px;
-    letter-spacing: 5px;
-    text-transform: uppercase;
-    margin-bottom: 24px;
-    animation: fadeUp 1s ease both;
+.top-label{
+color:#f0cbdc;
+font-size:12px;
+letter-spacing:4px;
+text-transform:uppercase;
+margin-bottom:28px;
 }
 
-h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(48px, 12vw, 88px);
-    line-height: 1.1;
-    color: #ffe5c1;
-    text-shadow: 0 0 35px rgba(255,207,160,.3);
-    animation: fadeUp 1.2s ease both;
+h1{
+font-size:clamp(48px,12vw,88px);
+line-height:1.12;
+color:#ffe5c7;
+text-shadow:0 0 25px rgba(255,210,170,.3);
 }
 
-.year {
-    color: #f3c9da;
+.year{color:#f5cddd}
+
+.subtitle{
+margin-top:22px;
+font-size:clamp(16px,4vw,22px);
+font-style:italic;
+color:#f5dce9;
+line-height:1.6;
 }
 
-.subtitle {
-    font-family: 'Playfair Display', serif;
-    font-style: italic;
-    font-size: clamp(17px, 4vw, 23px);
-    color: #f4dce9;
-    margin-top: 18px;
-    animation: fadeUp 1.5s ease both;
+.divider{
+color:#f4d7a2;
+font-size:24px;
+margin:35px 0;
 }
 
-.divider {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin: 35px 0 25px;
-    color: #e9c69a;
+.card{
+width:100%;
+padding:40px 30px;
+border:1px solid rgba(255,255,255,.2);
+border-radius:25px;
+background:rgba(255,255,255,.09);
+box-shadow:0 15px 60px rgba(0,0,0,.25);
+backdrop-filter:blur(15px);
+-webkit-backdrop-filter:blur(15px);
 }
 
-.divider::before,
-.divider::after {
-    content: "";
-    width: 55px;
-    height: 1px;
-    background: rgba(242,211,177,.5);
+.heart{font-size:32px;margin-bottom:18px}
+
+h2{
+color:#f8d9e7;
+font-size:clamp(25px,6vw,34px);
+margin-bottom:28px;
 }
 
-.card {
-    width: 100%;
-    max-width: 570px;
-    padding: 38px 30px;
-    border: 1px solid rgba(255,255,255,.18);
-    border-radius: 25px;
-    background: rgba(255,255,255,.075);
-    backdrop-filter: blur(15px);
-    box-shadow: 0 20px 60px rgba(0,0,0,.2);
-    animation: fadeUp 1.8s ease both;
+.message{
+color:#f8edf3;
+font-size:16px;
+line-height:2;
+text-align:center;
 }
 
-.card-heart {
-    font-size: 29px;
-    margin-bottom: 16px;
+.highlight{
+display:block;
+margin:25px 0;
+padding:20px 10px;
+border-top:1px solid rgba(255,255,255,.2);
+border-bottom:1px solid rgba(255,255,255,.2);
+color:#f6d2e3;
+font-size:21px;
+font-style:italic;
+line-height:1.6;
 }
 
-h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 30px;
-    color: #f9d9e7;
-    margin-bottom: 25px;
+.closing{
+margin-top:28px;
+color:#f6dce8;
+line-height:2;
 }
 
-.message {
-    font-size: 15px;
-    line-height: 2;
-    color: #f4edf2;
-    text-align: center;
+.signature{
+margin-top:30px;
+color:#f4d7a2;
+font-size:18px;
+font-style:italic;
 }
 
-.highlight {
-    display: block;
-    margin: 25px 0;
-    padding: 20px 12px;
-    border-top: 1px solid rgba(255,255,255,.15);
-    border-bottom: 1px solid rgba(255,255,255,.15);
-    font-family: 'Playfair Display', serif;
-    font-style: italic;
-    font-size: 21px;
-    color: #f5d4e4;
+.footer{
+margin-top:35px;
+color:#dfbfd0;
+font-size:11px;
+letter-spacing:3px;
 }
 
-.closing {
-    margin-top: 28px;
-    color: #f7d9e6;
-    font-size: 15px;
-    line-height: 2;
-}
-
-.signature {
-    margin-top: 30px;
-    font-family: 'Playfair Display', serif;
-    font-style: italic;
-    font-size: 18px;
-    color: #f1cba0;
-}
-
-.bottom {
-    margin-top: 35px;
-    font-size: 11px;
-    letter-spacing: 3px;
-    color: #d8b9cc;
-}
-
-.floating {
-    position: fixed;
-    pointer-events: none;
-    animation: float 6s ease-in-out infinite;
-    color: #f4d7e4;
-    opacity: .5;
-}
-
-@keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-25px); }
-}
-
-@keyframes fadeUp {
-    from {
-        opacity: 0;
-        transform: translateY(25px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@media(max-width: 480px) {
-    .container {
-        padding: 55px 17px 30px;
-    }
-
-    .card {
-        padding: 30px 21px;
-    }
-
-    h2 {
-        font-size: 26px;
-    }
-
-    .message {
-        font-size: 14px;
-        line-height: 1.95;
-    }
-
-    .highlight {
-        font-size: 19px;
-    }
+@media(max-width:480px){
+.container{padding:55px 17px 35px}
+.card{padding:30px 20px}
+.message{font-size:14px;line-height:1.95}
+.highlight{font-size:19px}
 }
 </style>
 </head>

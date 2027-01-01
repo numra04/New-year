@@ -23,13 +23,13 @@ overflow-x:hidden;
 background:radial-gradient(ellipse at top,#494064,transparent 60%),linear-gradient(145deg,#11152e,#28213f,#49334d);
 }
 
-#confetti{
-position:fixed;
-inset:0;
-width:100%;
-height:100%;
-pointer-events:none;
-z-index:10;
+#confetti {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
 }
 
 .stars{
@@ -110,11 +110,22 @@ font-size:clamp(25px,6vw,34px);
 margin-bottom:28px;
 }
 
-.message{
-color:#f8edf3;
-font-size:16px;
-line-height:2;
-text-align:center;
+.message {
+    color: #f8edf3;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 1.9;
+
+    text-align: center !important;
+    text-align-last: center;
+
+    word-spacing: normal;
+    letter-spacing: normal;
+    white-space: normal;
+
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
 }
 
 .highlight{
@@ -154,6 +165,32 @@ letter-spacing:3px;
 .card{padding:30px 20px}
 .message{font-size:14px;line-height:1.95}
 .highlight{font-size:19px}
+}
+  .card {
+    width: 100%;
+    max-width: 570px;
+    margin: 0 auto;
+}
+
+.highlight {
+    text-align: center;
+    padding: 22px 12px;
+    line-height: 1.6;
+}
+
+.closing {
+    text-align: center;
+    margin-top: 30px;
+    line-height: 2;
+}
+
+.signature {
+    line-height: 1.7;
+    padding-top: 10px;
+}
+
+.footer {
+    padding-bottom: 25px;
 }
 </style>
 </head>
